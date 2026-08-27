@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>ElendheimCipher</AssemblyName>
+        <RootNamespace>ElendheimCipher</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Version>1.0</Version>
+        <Product>Elendheim Cipher</Product>
+        <Authors>Henry Elendheim</Authors>
+        <Company>Elendheim</Company>
+        <Copyright>Copyright (c) 2026 Henry Elendheim</Copyright>
+        <Description>A desktop translator for the Elendian writing system.</Description>
+    </PropertyGroup>
+
+    <!-- Publish settings -> one portable .exe, no .NET install required -->
+    <PropertyGroup>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <SelfContained>true</SelfContained>
+        <PublishSingleFile>true</PublishSingleFile>
+        <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    </PropertyGroup>
+
+    <!-- Ship the exe on its own, without a debug database beside it -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>none</DebugType>
+    </PropertyGroup>
+
+</Project>

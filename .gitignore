@@ -1,0 +1,16 @@
+## Build output
+bin/
+obj/
+publish/
+
+## Rider / IDE
+.idea/
+*.user
+*.suo
+*.userprefs
+.vs/
+
+## OS
+Thumbs.db
+desktop.ini
+.DS_Store

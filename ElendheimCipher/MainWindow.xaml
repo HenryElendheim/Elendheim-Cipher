@@ -1,0 +1,77 @@
+<Window x:Class="ElendheimCipher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Elendheim Cipher" Height="820" Width="960"
+        MinHeight="480" MinWidth="620"
+        Background="{StaticResource Base}"
+        TextOptions.TextFormattingMode="Ideal"
+        FocusManager.FocusedElement="{Binding ElementName=EnglishBox}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20,30">
+        <Grid MaxWidth="900">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,34">
+                <TextBlock Text="ELENDHEIM CIPHER" HorizontalAlignment="Center"
+                           FontFamily="{StaticResource SerifFont}" FontSize="46"
+                           Foreground="{StaticResource Accent}" />
+            </StackPanel>
+
+            <!-- English input -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,24">
+                <TextBlock Text="ENGLISH TEXT" Style="{StaticResource SectionLabel}" />
+                <TextBox x:Name="EnglishBox" TextChanged="EnglishBox_TextChanged" />
+            </StackPanel>
+
+            <!-- Elendian input -->
+            <StackPanel Grid.Row="2" Margin="0,0,0,24">
+                <TextBlock Text="ELENDIAN TEXT" Style="{StaticResource SectionLabel}" />
+                <TextBox x:Name="ElendianBox" TextChanged="ElendianBox_TextChanged" />
+            </StackPanel>
+
+            <!-- Alphabet toggle -->
+            <Button Grid.Row="3" x:Name="AlphabetToggle" Click="AlphabetToggle_Click"
+                    Content="&#x25B6; Show Alphabet" HorizontalAlignment="Left" Margin="0,0,0,24" />
+
+            <!-- Alphabet grid -->
+            <Border Grid.Row="4" x:Name="AlphabetPanel" Visibility="Collapsed"
+                    Background="{StaticResource Surface}" BorderBrush="{StaticResource AccentDim}"
+                    BorderThickness="2" CornerRadius="4" Padding="20" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="ELENDIAN ALPHABET" Style="{StaticResource SectionLabel}" Margin="0,0,0,14" />
+                    <ItemsControl x:Name="AlphabetItems" ItemTemplate="{StaticResource RuleGroupTemplate}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Rules toggle -->
+            <Button Grid.Row="5" x:Name="RulesToggle" Click="RulesToggle_Click"
+                    Content="&#x25B6; Show Rules" HorizontalAlignment="Left" Margin="0,0,0,24" />
+
+            <!-- Rule book -->
+            <Border Grid.Row="6" x:Name="RulesPanel" Visibility="Collapsed"
+                    Background="{StaticResource Surface}" BorderBrush="{StaticResource AccentDim}"
+                    BorderThickness="2" CornerRadius="4" Padding="20" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="HOW THE CIPHER READS A WORD" Style="{StaticResource SectionLabel}"
+                               Margin="0,0,0,6" />
+                    <TextBlock Text="Rules run top to bottom. Whatever fires first takes those letters with it, so the order matters more than the symbols do. Anything still standing at the end is simply its alphabet letter."
+                               TextWrapping="Wrap" Margin="0,0,0,20"
+                               FontFamily="{StaticResource MonoFont}" FontSize="12"
+                               Foreground="{StaticResource Muted}" />
+
+                    <ItemsControl x:Name="RuleItems" ItemTemplate="{StaticResource RuleGroupTemplate}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>
