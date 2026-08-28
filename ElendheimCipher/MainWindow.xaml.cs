@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -14,7 +15,15 @@ public partial class MainWindow : Window
 
         AlphabetItems.ItemsSource = ElendianCipher.AlphabetBook;
         RuleItems.ItemsSource = ElendianCipher.RuleBook;
+        VersionLabel.Text = $"v{Version}";
     }
+
+    /// <summary>Read off the assembly, so it can't fall out of step with the build.</summary>
+    private static string Version =>
+        typeof(MainWindow).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion.Split('+')[0]
+        ?? "?";
 
     private void EnglishBox_TextChanged(object sender, TextChangedEventArgs e)
     {

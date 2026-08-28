@@ -25,13 +25,21 @@ letters before a later one can claim them. **Show Rules** in the app lays out
 every rule in the order it is applied, along with why the awkward ones sit where
 they do. **Show Alphabet** lists the letter-for-letter swaps.
 
-## Running it
+## Getting it
 
-Grab `ElendheimCipher.exe` from the latest release and run it. It is a single
-self-contained file and needs nothing installed, no .NET runtime required.
+Two downloads on the [latest release](https://github.com/HenryElendheim/Elendheim-Cipher/releases),
+take whichever suits you:
 
-Windows may warn about an unrecognised app on first launch, since the exe is not
-code-signed. Choose **More info -> Run anyway**.
+- **`ElendheimCipherSetup.exe`** — the installer. Adds a Start Menu entry, an
+  optional desktop shortcut, and an uninstaller under Add or remove programs.
+  Installs for the current user only, so it never asks for admin rights.
+- **`ElendheimCipher.exe`** — the portable version. One file, run it from
+  anywhere, installs nothing.
+
+Either way there is no .NET runtime to install, it is all self-contained.
+
+Windows may warn about an unrecognised app on first launch, since neither file
+is code-signed. Choose **More info -> Run anyway**.
 
 ## Building from source
 
@@ -42,6 +50,15 @@ dotnet publish ElendheimCipher/ElendheimCipher.csproj -c Release -o publish
 ```
 
 That produces the single-file `publish/ElendheimCipher.exe`.
+
+To build the installer as well you need [Inno Setup 6](https://jrsoftware.org/isinfo.php),
+then run the publish above and:
+
+```
+ISCC.exe installer/ElendheimCipher.iss
+```
+
+Both artifacts land in `dist/`.
 
 ## Notes
 

@@ -72,6 +72,10 @@
                     <ItemsControl x:Name="RuleItems" ItemTemplate="{StaticResource RuleGroupTemplate}" />
                 </StackPanel>
             </Border>
+
+            <TextBlock Grid.Row="7" x:Name="VersionLabel" HorizontalAlignment="Center"
+                       Margin="0,4,0,12" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                       Foreground="{StaticResource Muted}" />
         </Grid>
     </ScrollViewer>
 </Window>
